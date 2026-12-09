@@ -10,6 +10,12 @@ Linux RECON Tool is a Bash script developed for local system enumeration in Linu
 
 The purpose of this project is to develop practical skills in Bash scripting, system enumeration, troubleshooting and cybersecurity.
 
+## Example Output
+
+The screenshot below demonstrates the Linux RECON Tool running in Kali Linux.
+
+![Linux RECON Tool - Example Output](dump.png)
+
 ## Features
 
 The script collects system information across four main categories:
