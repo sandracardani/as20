@@ -6,7 +6,7 @@ echo "           LINUX RECON TOOL"
 echo "==========================================="
 echo "  Author: Sandra"
 echo "  Project: Applied Scripting"
-echo "  Task: System &  Network Enumeration"
+echo "  Task: System & Network Enumeration"
 echo "==========================================="
 echo ""
 echo ""
@@ -22,7 +22,7 @@ echo ""
 echo "User Accounts & Login Shells:"
 cat /etc/passwd | grep "sh$"
 
-echo ""
+echo "" 
 
 # Inloggade användare, inloggningstid, inaktivitetstid & process-ID
 echo "Active User Sessions:"
@@ -39,12 +39,18 @@ uname -a
 echo ""   
 # Visar installerad version av sudo
 echo "Sudo Version:"
-sudo --version | grep "Sudo ver"
+sudo -V | grep "Sudo ver"
 
 echo ""
 # Visar operativsystemets namn och distribution
 echo "Operating System & Distribution:"
-cat /etc/os-release | grep "^PRETTY_NAME"
+if [ -f /etc/os-release ]; then
+    grep "^PRETTY_NAME" /etc/os-release
+elif [ -f /etc/lsb-release ]; then
+    cat /etc/lsb-release
+else 
+    cat /etc/issue
+fi
 
 echo ""
 echo ""
@@ -52,17 +58,30 @@ echo " ~~ HARDWARE ENUMERATION ~~"
 echo ""
 # Visar typer av processorsårbarheter som kärnan rapporterar
 echo "CPU Vulnerabilities:"
-cat /proc/cpuinfo | grep "^bugs"
+if grep -q "^bugs" /proc/cpuinfo; then
+   grep "^bugs" /proc/cpuinfo
+else
+   echo "CPU vulnerability information unavailable"
+fi
 
 echo ""
 # Identifierar Ethernet-nätverkskort och tillhörande drivrutiner
 echo "Network Hardware & Drivers:"
-lspci -k | grep -i -A 3 "ethernet"
+if lspci -k >/dev/null 2>&1; then
+     lspci -k | grep -i -A 3 "ethernet"
+else 
+     lspci | grep -i "ethernet"
+fi
 
 echo ""
 # Visar lagringsenheter, partitioner och filsystem
 echo "Storage Devices & File Systems:"
-lsblk -f 
+if command -v lsblk >/dev/null 2>&1; then
+    lsblk -f 
+else
+    cat /proc/partitions
+    df -h
+fi
 
 echo ""
 echo ""
