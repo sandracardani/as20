@@ -1,100 +1,90 @@
-# Linux RECON Tool
+# Övning 1 – Linux RECON Tool
 
-**Applied Scripting | IT & Cybersecurity**
+## Om uppgiften
 
-Developed by Sandra Cardani
+I den här övningen har jag skapat ett Bash-script som samlar in information om användare, system, hårdvara och nätverk i Linux.
 
-## Project Overview
+Syftet är att få en bättre förståelse för Linux-kommandon, scripting, automatisering och hur systeminformation kan användas ur ett säkerhetsperspektiv.
 
-Linux RECON Tool is a Bash script developed for local system enumeration in Linux environments. The tool collects information about users, operating systems, hardware and network configurations.
+## Vilken information samlas in?
 
-The purpose of this project is to develop practical skills in Bash scripting, system enumeration, troubleshooting and cybersecurity.
-
-## Example Output
-
-The screenshot below demonstrates the Linux RECON Tool running in Kali Linux.
-
-![Linux RECON Tool - Example Output](dump.png)
-
-## Features
-
-The script collects system information across four main categories:
-
-| Category | Information collected |
+| Kategori | Information |
 |---|---|
-| User Enumeration | User identity, privileges, user accounts, login shells and active sessions |
-| System Information | Kernel version, system architecture, sudo version and Linux distribution |
-| Hardware Enumeration | CPU vulnerabilities, network hardware, storage devices and file systems |
-| Network Enumeration | Network interfaces, IP addresses, listening ports and routing tables |
+| Användare | Användarkonton, behörigheter, login shells och aktiva sessioner. |
+| System | Kernelversion, systemarkitektur, sudo-version och Linuxdistribution. |
+| Hårdvara | CPU-sårbarheter, nätverkshårdvara, lagringsenheter och filsystem. |
+| Nätverk | Nätverksinterface, IP-adresser, lyssnande portar och routingtabeller. |
 
-## Usage
+## Hur man kör scriptet
 
-Make the script executable:
+Gör scriptet körbart:
 
-```bash
-chmod +x script.sh
-```
+`chmod +x script.sh`
 
-Run the script:
+Kör scriptet:
 
-```bash
-./script.sh
-```
+`./script.sh`
 
-Save the output to a text file:
+Spara resultatet i en textfil:
 
-```bash
-./script.sh > data.txt
-```
+`./script.sh > data.txt`
 
-Save standard output and error messages separately:
+Spara resultat och felmeddelanden i separata filer:
 
-```bash
-./script.sh > data.txt 2> errors.txt
-```
+`./script.sh > data.txt 2> errors.txt`
 
-## Compatibility
+## Testmiljö
 
-The script has been tested in two virtual Linux environments using Oracle VirtualBox:
+Jag har testat scriptet i två virtuella Linuxmiljöer i VirtualBox:
 
-- Kali GNU/Linux Rolling
+- Kali Linux Rolling
 - Metasploitable 2 (Ubuntu 8.04)
 
-Conditional statements and fallback solutions were implemented to improve compatibility between modern and legacy Linux systems.
+Eftersom Metasploitable 2 använder en äldre version av Linux fungerade inte alla kommandon som i Kali. Jag behövde därför anpassa scriptet och lägga till alternativa lösningar.
 
-| Compatibility issue | Implemented solution |
+## Problem och lösningar
+
+| Problem | Lösning |
 |---|---|
-| Unsupported `sudo --version` option | Replaced with `sudo -V` |
-| Missing `/etc/os-release` | Alternative distribution information using `/etc/lsb-release` or `/etc/issue` |
-| Missing CPU vulnerability information | Informational message when information is unavailable |
-| Unsupported `lspci -k` option | Alternative `lspci` command |
-| Missing `lsblk` command | `/proc/partitions` and `df -h` |
+| `sudo --version` fungerade inte. | Bytte till `sudo -V`. |
+| `/etc/os-release` saknades. | Använde `/etc/lsb-release` eller `/etc/issue`. |
+| Information om CPU-sårbarheter saknades. | Lade till ett meddelande om att informationen inte är tillgänglig. |
+| `lspci -k` fungerade inte. | Använde `lspci` som alternativ. |
+| Kommandot `lsblk` saknades. | Använde `/proc/partitions` och `df -h`. |
 
-The script was successfully executed in both test environments without reported error messages.
+## Resultat från testkörning
 
-## Security Considerations
+Efter anpassningarna kunde jag köra scriptet i båda Linuxmiljöerna utan rapporterade felmeddelanden.
 
-The script is intended for educational purposes and authorized local system enumeration.
+Nedan visas resultatet från en testkörning i Kali Linux.
 
-Metasploitable 2 was tested in an isolated virtual network.
+![Testresultat](dump.png)
 
-Generated output files may contain sensitive system information and should not be publicly shared without reviewing their contents.
+## Reflektion
 
-## Learning Outcomes
+Under övningen har jag fått en bättre förståelse för hur man kan automatisera insamling av systeminformation med hjälp av Bash.
 
-- Bash scripting
-- Linux system enumeration
-- Conditional statements and fallback solutions
-- Cross-distribution compatibility
-- Troubleshooting and debugging
-- Output redirection
-- Virtual network configuration
-- File transfer between Linux environments
+Jag har även fått öva på felsökning och lärt mig att samma kommandon inte alltid fungerar i olika Linuxmiljöer.
 
-## Author
+Ur ett säkerhetsperspektiv kan informationen som samlas in användas för att identifiera exempelvis sårbarheter, onödiga tjänster, öppna portar och felaktiga behörigheter. Samtidigt kan informationen vara användbar för en angripare.
 
-**Sandra Cardani**
+Det är därför viktigt att kontrollera innehållet i de genererade textfilerna innan de delas med andra.
 
-IT & Cybersecurity Specialist Student
+Metasploitable 2 testades i ett isolerat virtuellt nätverk.
 
-2026
+## Vad jag har lärt mig
+
+- Bash scripting och Linux-kommandon.
+- Automatiserad insamling av systeminformation.
+- Villkorssatser och alternativa lösningar.
+- Anpassning till olika Linuxdistributioner.
+- Felsökning av script.
+- Omdirigering av resultat och felmeddelanden.
+- Konfigurering av virtuella nätverk.
+- Filöverföring mellan Linuxmiljöer.
+
+## Skapad av
+
+Sandra Cardani
+
+IT- och cybersäkerhetsspecialist, 2026.
