@@ -57,5 +57,10 @@ Det visar att säker slumpgenerering inte är tillräckligt för att skydda mot 
 MD5 är en snabb hashfunktion och bör därför inte användas för lösenordslagring. Ett säkrare alternativ är exempelvis Argon2id med salt.
 
 ## Crack Challenge
+-Utfört av: Patric
+-Datum: 2026-12-19
 
-Kompletteras när utmaningen med en klasskamrat är genomförd.
+![Pwned](pwned.png)
+*Alla 10 lösenord knäcktes. Testa och göra ett starkare nästa gång!*
+
+
