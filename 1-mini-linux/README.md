@@ -83,6 +83,14 @@ Metasploitable 2 testades i ett isolerat virtuellt nätverk.
 - Konfigurering av virtuella nätverk.
 - Filöverföring mellan Linuxmiljöer.
 
+## Bonus 2 – SSH-signering
+
+Jag konfigurerade SSH-signering med Ed25519 för
+att kunna signera och verifiera mina Git-commits.
+
+För signeringen skapade jag ett separat nyckelpar,
+utan att ändra min befintliga autentiseringsnyckel.
+
 ## Skapad av
 
 Sandra Cardani
