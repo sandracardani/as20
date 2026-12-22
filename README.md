@@ -13,3 +13,9 @@ Ett Bash-script som samlar in information om användare, system, hårdvara och n
 En övning inom hashning, lösenordssäkerhet och automatisering med Python, Bash och Hashcat.
 
 [Övning 2](2-mini-hash/README.md)
+
+## Övning 3 – Mini EDR
+
+En övning inom antivirusdetektering, hashverifiering och insamling av säkerhetsloggar med Python, PowerShell och Microsoft Defender.
+
+[Övning 3](3-mini-edr/)
