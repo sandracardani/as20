@@ -102,6 +102,25 @@ echo "Routing Table & Default Gateway:"
 ip route
 
 echo ""
+echo " ~~ SECURITY ENUMERATION ~~"
+echo ""
+
+# Identifierar SUID-filer
+# Källa: linpeas.sh, rad 23657 (anpassat kommando)
+echo "SUID Files:"
+find /usr/bin /usr/sbin -type f -perm -4000 2>/dev/null
+
+echo ""
+
+# Identifierar program med Linux Capabilities
+# Källa: linpeas.sh, rad 24008 (anpassat kommando)
+echo "Linux Capabilities:"
+if command -v getcap >/dev/null 2>&1; then
+    getcap -r /usr/bin /usr/sbin 2>/dev/null
+else
+    echo "getcap is not available"
+fi
+echo ""
 echo ""
 echo "==========================================="
 echo "       SYSTEM ENUMERATION COMPLETED"

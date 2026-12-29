@@ -96,3 +96,20 @@ utan att ändra min befintliga autentiseringsnyckel.
 Sandra Cardani
 
 IT- och cybersäkerhetsspecialist, 2026.
+
+## Bonus 1 – LinPEAS
+
+Jag körde LinPEAS som vanlig användare i Kali Linux för att undersöka potentiella säkerhetsbrister och felkonfigurationer.
+
+Jag valde två kontroller från LinPEAS och anpassade dem till mitt eget skript:
+
+- `find /usr/bin /usr/sbin -type f -perm -4000` – identifierar SUID-filer (rad 23657 i LinPEAS).
+- `getcap -r /usr/bin /usr/sbin` – identifierar program med Linux Capabilities (rad 24008 i LinPEAS).
+
+Vid testkörning identifierades 28 SUID-filer och två program med särskilda Linux Capabilities.
+
+Fynden innebär inte automatiskt att systemet är sårbart, men kan vara relevanta vid en säkerhetsgranskning.
+
+AI användes som stöd vid kodanpassning, testning och dokumentation.
+
+**Källa:** https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
