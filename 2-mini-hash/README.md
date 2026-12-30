@@ -63,4 +63,23 @@ MD5 är en snabb hashfunktion och bör därför inte användas för lösenordsla
 ![Pwned](pwned.png)
 *Alla 10 lösenord knäcktes. Testa och göra ett starkare nästa gång!*
 
+## Bonus 1 – SSM-PIN2
 
+Jag undersökte utmaningens JavaScript-kod med hjälp av webbläsarens utvecklarverktyg och identifierade att variabelnamnen för MD5 och SHA-1 var omkastade.
+
+Jag skapade Python-skriptet `ssm-pin2.py` som testar sexsiffriga PIN-koder genom att först utföra MD5-hashning och därefter SHA-1-hashning.
+
+### Användning
+
+`python3 ssm-pin2.py`
+
+### Testresultat
+
+- Antal möjliga kombinationer: 1 000 000.
+- Tidsåtgång: 0,94 sekunder.
+- Rätt PIN-kod identifierades utan hårdkodat facit.
+- Resultatet verifierades på SSM:s hemsida där CTF-flaggan visades.
+
+Övningen visar att upprepad hashning inte nödvändigtvis ger tillräckligt skydd när sökutrymmet är begränsat.
+
+AI användes som stöd vid analys av källkoden, framtagning av skriptet och dokumentation. Jag genomförde testningen och verifierade resultatet själv.
