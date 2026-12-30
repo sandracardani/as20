@@ -83,3 +83,35 @@ Jag skapade Python-skriptet `ssm-pin2.py` som testar sexsiffriga PIN-koder genom
 Övningen visar att upprepad hashning inte nödvändigtvis ger tillräckligt skydd när sökutrymmet är begränsat.
 
 AI användes som stöd vid analys av källkoden, framtagning av skriptet och dokumentation. Jag genomförde testningen och verifierade resultatet själv.
+
+## Bonus 2.2 – Yescrypt och John the Ripper
+
+Syftet med övningen är att undersöka hur lösenord skyddas med yescrypt och hur svaga lösenord kan identifieras genom ett ordlistetest.
+
+Jag skapade ett Python-skript, `yescrypt-test.py`, som:
+
+- Kontrollerar att John the Ripper och RockYou finns tillgängliga.
+- Validerar indata och identifierar yescrypt-hashar.
+- Extraherar användarnamn och hash.
+- Skapar tillfälliga arbetsfiler.
+- Kör John the Ripper och visar resultatet.
+- Rensar tillfälliga filer automatiskt.
+
+### Analys av hash
+
+- Algoritm: `$y$` (yescrypt)
+- Parametrar: `j9T`
+- Salt: 22 tecken
+- Digest: 43 tecken
+
+### Testning
+
+Testningen genomfördes i Kali Linux med ett syntetiskt testkonto. John lyckades identifiera testlösenordet. Felhantering testades även med saknat argument, saknad fil och tom fil.
+
+Jag testade även unshadow med syntetiska passwd- och shadow-filer. Resultatet verifierades genom kontroll av användarnamn, algoritm och antal fält.
+
+Av säkerhets- och integritetsskäl användes inga riktiga användarkonton eller lösenord från systemets shadow-fil.
+
+### AI-användning
+
+ChatGPT användes som stöd vid kodstruktur, felsökning och förståelse av yescrypt. Jag genomförde själv testerna i Kali och kontrollerade resultaten.
