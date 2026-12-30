@@ -58,3 +58,33 @@ API-nyckeln behöver först anges i miljövariabeln VT_API_KEY.
 Samtliga tester gav förväntat resultat.
 
 AI användes som stöd vid framtagning av koden, testning och dokumentation. Jag granskade koden och genomförde testerna själv i Kali Linux.
+
+## Bonus 3.2 – GitHub Actions CI Pipeline
+
+Jag skapade en CI-pipeline med ClamAV som automatiskt skannar repot efter skadlig kod vid push och pull request till main.
+
+Workflow-filen finns i `.github/workflows/malware-scan.yml`.
+
+### Säkerhetsåtgärder
+
+- Automatisk installation av ClamAV och uppdatering av virussignaturer.
+- Automatisk skanning av repots filer.
+- Begränsad läsbehörighet för workflow.
+- Ruleset som kräver pull request och godkänd ClamAV-kontroll innan merge till main.
+
+### Testresultat
+
+| Test | Resultat |
+|---|---|
+| Skanning utan testfil | Godkänd, exit-kod 0 |
+| Skanning med EICAR-testfil | Underkänd, exit-kod 1 |
+| Detektion av Eicar-Test-Signature | Verifierad |
+| Blockering av merge | Verifierad |
+
+Vid testningen skannades 72 filer och en testfil identifierades. Testet genomfördes i en separat branch med den ofarliga EICAR-testfilen.
+
+Pull request #3 stängdes utan merge och testbranchen togs bort. Historiken över både lyckade och misslyckade körningar finns kvar under Actions på GitHub.
+
+### AI-användning
+
+ChatGPT användes som stöd vid konfiguration av workflow, ruleset och testning. Jag genomförde själv konfigurationen och verifierade resultaten i GitHub.
