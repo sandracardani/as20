@@ -113,3 +113,5 @@ Fynden innebär inte automatiskt att systemet är sårbart, men kan vara relevan
 AI användes som stöd vid kodanpassning, testning och dokumentation.
 
 **Källa:** https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
+
+SSH-signering är aktiverad lokalt för AS20-repot.
